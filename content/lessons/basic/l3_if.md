@@ -57,6 +57,10 @@ print("均值回归信号：", direction)
 ```
 
 ```quiz
+{"q": "这段代码会打印什么？", "code": "ret = 0.03\nif ret > 0.05:\n    print(\"A\")\nelif ret > 0:\n    print(\"B\")\nelse:\n    print(\"C\")", "options": ["A", "B", "C", "B 和 C"], "answer": 1, "explain": "0.03 不大于 0.05，但大于 0，命中 elif 后立即停止。"}
+```
+
+```quiz
 {"q": "`ret = 0.08` 时，下面代码输出什么？\n`if ret > 0: print('上涨')`  `elif ret > 0.05: print('大涨')`", "options": ["上涨", "大涨", "上涨 和 大涨", "什么都不输出"], "answer": 0, "explain": "if/elif 命中第一个就停。0.08 > 0 已经成立，后面的 elif 不再检查。所以范围要**从严到宽**写：先判断 > 0.05，再判断 > 0。"}
 ```
 

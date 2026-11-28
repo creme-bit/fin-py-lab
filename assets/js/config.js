@@ -7,7 +7,7 @@
  */
 window.APP_CONFIG = {
   siteName: "FinPy Lab",
-  version: "0.1.0",
+  version: "0.2.0",
 
   // 浏览器内 Python（Pyodide）版本。0.27.7 自带 numpy/pandas/scikit-learn/matplotlib/lightgbm
   pyodideVersion: "0.27.7",

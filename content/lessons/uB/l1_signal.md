@@ -72,6 +72,10 @@ plt.tight_layout()
 ```
 
 ```quiz
+{"q": "持仓 = 信号.shift(1)。这段代码会打印什么？", "code": "import pandas as pd\nsignal = pd.Series([0, 1, 1, 0])\nprint(signal.shift(1).fillna(0).tolist())", "options": ["[0, 1, 1, 0]", "[0.0, 0.0, 1.0, 1.0]", "[1.0, 1.0, 0.0, 0.0]", "[0.0, 1.0, 1.0, 0.0]"], "answer": 1, "explain": "整体往后挪一天：第 t 天的仓位等于第 t−1 天的信号；第一天没有前一天，填 0。"}
+```
+
+```quiz
 {"q": "为什么 `strat_ret = signal * ret` 是错的？", "options": ["因为 signal 有 NaN", "signal_t 用了 t 日收盘价，而 ret_t 是 t 日全天的收益——相当于收盘后回到开盘去下单", "因为应该相加而不是相乘", "没有错"], "answer": 1, "explain": "正确写法是 `signal.shift(1) * ret`。这是量化面试最最常考的一个点。"}
 ```
 

@@ -48,6 +48,10 @@ print("对数收益率全年相加 =", round(df["log_ret"].sum(), 4),
 ```
 
 ```quiz
+{"q": "这段代码会打印什么？", "code": "import pandas as pd\ns = pd.Series([10, 11, 12.1])\nprint(s.pct_change().round(2).tolist())", "options": ["[0.1, 0.1]", "[nan, 0.1, 0.1]", "[0.0, 0.1, 0.1]", "[0.1, 0.1, nan]"], "answer": 1, "explain": "第一天没有前一天可比，所以是 NaN；之后每天都涨了 10%。"}
+```
+
+```quiz
 {"q": "`pd.bdate_range` 生成的日期包括哪些？", "options": ["所有自然日", "周一到周五（不剔除法定节假日）", "中国 A 股真实交易日", "只有每月最后一个交易日"], "answer": 1, "explain": "bdate = business day，只剔除周末。真实交易日历要用交易所日历数据，模拟阶段用工作日近似即可。"}
 ```
 

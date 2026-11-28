@@ -100,6 +100,10 @@ print("最大回撤", f"{(prices / prices.cummax() - 1).min():.2%}")   # = 你�
 ```
 
 ```quiz
+{"q": "这段代码会打印什么？", "code": "def f(x, n=2):\n    return x ** n\n\nprint(f(3), f(2, 3))", "options": ["9 8", "6 6", "9 6", "8 9"], "answer": 0, "explain": "`f(3)` 用默认 n=2，得 3² = 9；`f(2, 3)` 传入 n=3，得 2³ = 8。"}
+```
+
+```quiz
 {"q": "下面函数 `f(3)` 的返回值是？\n`def f(x): print(x * 2)`", "options": ["6", "None（它只打印了 6，没有 return）", "报错", "\"6\""], "answer": 1, "explain": "屏幕上会出现 6，但函数交出去的结果是 None。需要结果继续计算时一定要 return。"}
 ```
 

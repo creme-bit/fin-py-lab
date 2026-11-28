@@ -52,7 +52,8 @@ def split_markdown(md: str):
 def quiz_to_md(code: str) -> str:
     q = json.loads(code)
     opts = "\n".join(f"- {chr(65 + i)}. {o}" for i, o in enumerate(q["options"]))
-    return f"**🧠 理解验证**：{q['q']}\n\n{opts}\n\n<details><summary>答案</summary>\n\n{chr(65 + q['answer'])}。{q.get('explain', '')}\n\n</details>\n"
+    code = f"\n```python\n{q['code']}\n```\n" if q.get("code") else ""
+    return f"**🧠 理解验证**：{q['q']}\n{code}\n{opts}\n\n<details><summary>答案</summary>\n\n{chr(65 + q['answer'])}。{q.get('explain', '')}\n\n</details>\n"
 
 
 def nb_cell(kind: str, text: str):

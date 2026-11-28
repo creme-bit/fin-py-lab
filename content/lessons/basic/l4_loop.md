@@ -65,6 +65,10 @@ for day, r in enumerate(daily_returns, start=1):
 ```
 
 ```quiz
+{"q": "这段代码会打印什么？", "code": "nav = 1.0\nfor r in [0.5, -0.5]:\n    nav = nav * (1 + r)\nprint(nav)", "options": ["1.0", "0.75", "1.25", "0.5"], "answer": 1, "explain": "1 × 1.5 × 0.5 = 0.75。先涨 50% 再跌 50%，亏了 25%。"}
+```
+
+```quiz
 {"q": "`for i in range(3): print(i)` 会打印什么？", "options": ["1 2 3", "0 1 2", "0 1 2 3", "3"], "answer": 1, "explain": "`range(3)` 从 0 开始，到 3 之前结束（不含 3）。Python 里“左闭右开”非常常见，切片也是这样。"}
 ```
 

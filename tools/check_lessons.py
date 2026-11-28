@@ -84,6 +84,10 @@ def check_lesson(lesson: dict) -> list[str]:
                 q = json.loads(code)
                 assert isinstance(q["options"], list) and 0 <= q["answer"] < len(q["options"]), "answer 越界"
                 assert q.get("q"), "缺少题干"
+                if q.get("code"):  # “预测输出”题：真实运行代码，核对标准答案
+                    ok, out = run(q["code"])
+                    assert ok, f"题目代码运行失败: {out}"
+                    assert out.strip() == q["options"][q["answer"]], f"标准答案与真实输出不符: {out.strip()!r}"
             except Exception as e:
                 errors.append(f"{tag} quiz 格式错误: {e}")
         elif kind in ("demo", "mimic"):

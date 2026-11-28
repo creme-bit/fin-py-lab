@@ -55,7 +55,9 @@ def _run_user(code):
   function setStatus(text, cls) {
     const el = document.getElementById("pyStatus");
     if (!el) return;
-    el.textContent = "Python：" + text;
+    const label = el.querySelector("span");
+    if (label) label.textContent = "Python " + text;   // 保留状态圆点
+    else el.textContent = "Python：" + text;
     el.className = "py-status " + (cls || "");
   }
 
@@ -105,7 +107,8 @@ def _run_user(code):
       res.destroy();
       fn.destroy();
       setStatus("就绪", "ok");
-      return { stdout: chunks.join("\n"), error, html, images };
+      const stdout = chunks.filter((c) => !/^Matplotlib is building the font cache/.test(c)).join("\n");
+      return { stdout, error, html, images };
     });
     queue = job.catch(() => {});
     return job;
