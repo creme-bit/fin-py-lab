@@ -33,6 +33,11 @@ for name in packages:
     except ImportError:
         print(f"❌ {name:<11} 未安装 → 运行：pip install -r requirements.txt")
         ok = False
+    except Exception as e:  # 装上了但导入失败，例如 Mac 上 lightgbm 缺少 libomp（OSError）
+        print(f"❌ {name:<11} 已安装但无法导入：{type(e).__name__}: {str(e)[:120]}")
+        if name == "lightgbm" and sys.platform == "darwin":
+            print("   → Mac 上通常是缺少 OpenMP：先装 Homebrew（brew.sh），再运行 brew install libomp")
+        ok = False
 
 print("=" * 48)
 print("🎉 环境就绪，可以开始学习了！" if ok else "请按上面的提示处理后重新运行本脚本。")
