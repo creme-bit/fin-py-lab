@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "_comment": "课程目录。新增课程：在对应 unit.lessons 里加一条，并新建 file 指向的 Markdown。access 字段为未来访问控制预留，首版全部为 free 且不生效。",
+  "units": [
+    {
+      "id": "basic",
+      "short": "基础",
+      "title": "Python 最简基础 & 环境搭建",
+      "priority": 0,
+      "priorityLabel": "最先启动 · 地基",
+      "status": "ready",
+      "desc": "零基础起步：虚拟环境、运行/修改/保存 .py、变量、判断、循环、list/dict、函数。目标是看懂脚本、改参数、写出极简脚本；可穿插在后面单元中反复巩固。",
+      "lessons": [
+        { "id": "basic-l1", "title": "00-1 环境搭建与运行第一个脚本", "minutes": 60, "file": "content/lessons/basic/l1_env.md", "tags": ["环境", "入门"], "access": "free" },
+        { "id": "basic-l2", "title": "00-2 变量、数据类型与格式化输出", "minutes": 60, "file": "content/lessons/basic/l2_vars.md", "tags": ["变量", "f-string"], "access": "free" },
+        { "id": "basic-l3", "title": "00-3 条件判断：if / elif / else", "minutes": 60, "file": "content/lessons/basic/l3_if.md", "tags": ["判断"], "access": "free" },
+        { "id": "basic-l4", "title": "00-4 循环：for / while", "minutes": 75, "file": "content/lessons/basic/l4_loop.md", "tags": ["循环"], "access": "free" },
+        { "id": "basic-l5", "title": "00-5 数据容器：list 与 dict", "minutes": 75, "file": "content/lessons/basic/l5_container.md", "tags": ["list", "dict"], "access": "free" },
+        { "id": "basic-l6", "title": "00-6 函数与第一个完整小脚本", "minutes": 90, "file": "content/lessons/basic/l6_func.md", "tags": ["函数", "小项目"], "access": "free" }
+      ]
+    },
+    {
+      "id": "u0",
+      "short": "前置",
+      "title": "Pandas/Numpy 金融数据清洗 & 特征工程",
+      "priority": 1,
+      "priorityLabel": "地基 · 面试 coding 第一关",
+      "status": "ready",
+      "desc": "缺失值、异常值、时间对齐、动量/波动率因子、识别未来信息泄露。所有方向通用，可穿插在后面单元中反复巩固。",
+      "lessons": [
+        { "id": "u0-l1", "title": "0-1 模拟行情与时间索引基础", "minutes": 60, "file": "content/lessons/u0/l1_prices.md", "tags": ["pandas", "时间序列"], "access": "free" },
+        { "id": "u0-l2", "title": "0-2 缺失值与异常值处理", "minutes": 75, "file": "content/lessons/u0/l2_clean.md", "tags": ["数据清洗", "面试高频"], "access": "free" },
+        { "id": "u0-l3", "title": "0-3 时间对齐：财报公告日与 merge_asof", "minutes": 60, "file": "content/lessons/u0/l3_align.md", "tags": ["对齐", "前视偏差"], "access": "free" },
+        { "id": "u0-l4", "title": "0-4 因子构造：动量与波动率", "minutes": 75, "file": "content/lessons/u0/l4_factors.md", "tags": ["因子", "面试高频"], "access": "free" },
+        { "id": "u0-l5", "title": "0-5 识别未来信息泄露（look-ahead bias）", "minutes": 60, "file": "content/lessons/u0/l5_lookahead.md", "tags": ["前视偏差", "面试高频"], "access": "free" }
+      ]
+    },
+    {
+      "id": "uA",
+      "short": "单元A",
+      "title": "树模型（LightGBM）金融应用",
+      "priority": 1,
+      "priorityLabel": "最高优先级",
+      "status": "ready",
+      "desc": "风控 + 因子挖掘双场景高频：无泄露数据集、时序交叉验证、手写 AUC/KS/IC、特征重要性、过拟合识别、违约预测小项目。",
+      "lessons": [
+        { "id": "uA-l1", "title": "A-1 为什么金融爱用树模型 & 构造监督数据集", "minutes": 75, "file": "content/lessons/uA/l1_dataset.md", "tags": ["树模型", "标签构造"], "access": "free" },
+        { "id": "uA-l2", "title": "A-2 时序交叉验证：手写 walk-forward 切分", "minutes": 75, "file": "content/lessons/uA/l2_tscv.md", "tags": ["交叉验证", "面试高频"], "access": "free" },
+        { "id": "uA-l3", "title": "A-3 手写评估指标：AUC / KS / IC", "minutes": 90, "file": "content/lessons/uA/l3_metrics.md", "tags": ["评估指标", "面试高频"], "access": "free" },
+        { "id": "uA-l4", "title": "A-4 LightGBM 训练、特征重要性与过拟合", "minutes": 90, "file": "content/lessons/uA/l4_lgbm.md", "tags": ["LightGBM", "特征筛选"], "access": "free" },
+        { "id": "uA-l5", "title": "A-5 迷你项目：风控违约预测小样", "minutes": 90, "file": "content/lessons/uA/l5_credit.md", "tags": ["风控", "项目"], "access": "free" }
+      ]
+    },
+    {
+      "id": "uB",
+      "short": "单元B",
+      "title": "简易回测框架与绩效指标",
+      "priority": 2,
+      "priorityLabel": "高优先级 · 量化必考",
+      "status": "ready",
+      "desc": "信号 → 仓位 → 收益 → 净值 → 夏普 / 最大回撤全部手写；识别回测过拟合与前视偏差。",
+      "lessons": [
+        { "id": "uB-l1", "title": "B-1 信号到仓位：shift(1) 与波动率目标", "minutes": 60, "file": "content/lessons/uB/l1_signal.md", "tags": ["信号", "仓位"], "access": "free" },
+        { "id": "uB-l2", "title": "B-2 收益、净值与交易成本", "minutes": 60, "file": "content/lessons/uB/l2_backtest.md", "tags": ["回测", "交易成本"], "access": "free" },
+        { "id": "uB-l3", "title": "B-3 手写绩效：年化 / 夏普 / 最大回撤", "minutes": 75, "file": "content/lessons/uB/l3_perf.md", "tags": ["绩效指标", "面试高频"], "access": "free" },
+        { "id": "uB-l4", "title": "B-4 回测过拟合：参数扫描与滚动选参", "minutes": 75, "file": "content/lessons/uB/l4_overfit.md", "tags": ["过拟合", "样本外"], "access": "free" }
+      ]
+    },
+    {
+      "id": "uC",
+      "short": "单元C",
+      "title": "金融大模型：API 调用 + 文本预处理 + 极简 RAG",
+      "priority": 3,
+      "priorityLabel": "热点加分项",
+      "status": "ready",
+      "desc": "财报/新闻文本清洗、Prompt 工程、结构化输出解析、手写 TF-IDF 检索的极简 RAG 原型。",
+      "lessons": [
+        { "id": "uC-l1", "title": "C-1 财报 / 新闻文本清洗与指标抽取", "minutes": 60, "file": "content/lessons/uC/l1_text.md", "tags": ["正则", "文本清洗"], "access": "free" },
+        { "id": "uC-l2", "title": "C-2 Prompt 工程与结构化输出解析", "minutes": 75, "file": "content/lessons/uC/l2_prompt.md", "tags": ["Prompt", "JSON"], "access": "free" },
+        { "id": "uC-l3", "title": "C-3 极简 RAG：分块 + 手写 TF-IDF 检索", "minutes": 90, "file": "content/lessons/uC/l3_rag.md", "tags": ["RAG", "检索"], "access": "free" },
+        { "id": "uC-l4", "title": "C-4 RAG 串联、引用校验与真实 API 调用", "minutes": 75, "file": "content/lessons/uC/l4_rag_llm.md", "tags": ["RAG", "API"], "access": "free" }
+      ]
+    },
+    {
+      "id": "uD",
+      "short": "单元D",
+      "title": "进阶（按需追加）",
+      "priority": 4,
+      "priorityLabel": "后续迭代",
+      "status": "planned",
+      "desc": "ARIMA / LSTM 时序模型、期权定价小样（BS / 蒙特卡洛）、组合优化（均值-方差 / 风险平价）。首版不实现，见 docs/ROADMAP.md。",
+      "lessons": []
+    }
+  ]
+}
