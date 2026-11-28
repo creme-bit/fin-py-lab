@@ -39,7 +39,8 @@ fin-py-lab/
 │   ├── UNIT_BASICS.md          # 基础单元说明与衔接关系
 │   └── ROADMAP.md              # 后续扩容 / 公开分享 / 商业化改造思路
 ├── .github/workflows/check.yml # 每次 push 自动跑课程自检
-├── requirements.txt            # 本地运行依赖（网页内运行不需要）
+├── requirements.txt            # 本地练习必需依赖（网页内运行不需要）
+├── requirements-jupyter.txt    # 可选：Jupyter
 ├── .env.example                # 大模型 API 配置模板（复制为 .env，不会被提交）
 ├── .gitignore
 └── .nojekyll                   # 让 GitHub Pages 原样发布静态文件
@@ -80,6 +81,8 @@ python -m venv .venv
 # Mac/Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
+pip install -r requirements-jupyter.txt   # 可选：想用 Jupyter 再装
+
 python tools/export_practice.py       # 生成 practice/*.py 与 notebooks/*.ipynb（仓库里已带一份）
 jupyter lab                           # 打开 notebooks/ 学习
 python practice/u0/u0_l1_3_challenge.py   # 写完挑战后直接运行，末尾自带自动检查
@@ -89,6 +92,8 @@ python practice/u0/u0_l1_3_challenge.py   # 写完挑战后直接运行，末尾
 
 | 问题 | 解决 |
 |---|---|
+| `Failed building wheel for argon2-cffi-bindings` | 这是可选的 Jupyter 的依赖，在新版 Python / Mac 上可能需要编译。先只装 `requirements.txt`；Jupyter 改用 `conda install -c conda-forge jupyterlab` |
+| 一个包失败后其他包也都没装上 | pip 一批安装时任何一个失败就全部回滚；先 `pip install --upgrade pip`，再单独安装出错的包 |
 | `pip install lightgbm` 失败（Mac） | `brew install libomp` 后重装；或改用 conda：`conda install -c conda-forge lightgbm` |
 | 安装慢（国内） | `pip install -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple` |
 | 图表中文显示成方框 | 课程里图表标签用英文；想用中文加 `plt.rcParams["font.sans-serif"]=["SimHei"]`（Win）/ `["PingFang SC"]`（Mac） |

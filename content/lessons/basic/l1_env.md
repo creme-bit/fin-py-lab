@@ -66,6 +66,10 @@ python practice/basic/env_check.py
 
 `env_check.py` 会逐项告诉你 Python 版本和各个包是否装好。全部 ✅ 即完成。
 
+> ⚠️ **安装失败怎么办？** pip 的规则是“一批里只要有一个包装不上，整批都不装”。先运行 `pip install --upgrade pip` 再重试；仍失败就看报错里的包名，单独处理它。
+> Apple 芯片的 Mac 上如果 lightgbm 提示缺少 `libomp`，运行 `brew install libomp`。
+> Jupyter 是可选的，单独在 `requirements-jupyter.txt` 里，不装也不影响学习。
+
 **⑤ 运行 → 修改 → 保存 → 再运行**
 
 1. 用 VS Code（推荐）或任意编辑器打开 `practice/basic/basic_l1_1_demo.py`；

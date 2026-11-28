@@ -1,0 +1,5 @@
+# 可选：想用 Jupyter Notebook 学习时再装
+# pip install -r requirements-jupyter.txt
+# 若在 Mac / 新版 Python 上编译失败（如 argon2-cffi-bindings），可改用：
+#   conda install -c conda-forge jupyterlab
+jupyterlab>=4.0

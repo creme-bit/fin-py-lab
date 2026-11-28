@@ -1,10 +1,7 @@
-# 本地运行 / Jupyter 学习所需依赖（网页内运行不需要安装任何东西）
-# 推荐 Python 3.10 ~ 3.12
+# 本地练习必需的依赖（网页内运行不需要安装任何东西）
+# 推荐 Python 3.10 ~ 3.12；3.13 也可以
 numpy>=1.26
 pandas>=2.2
 scikit-learn>=1.4
 matplotlib>=3.8
 lightgbm>=4.0
-
-# 可选：用 Notebook 学习
-jupyterlab>=4.0
