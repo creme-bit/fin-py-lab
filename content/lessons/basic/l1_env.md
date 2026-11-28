@@ -11,7 +11,7 @@
 
 为什么要虚拟环境？不同项目需要的 pandas 版本可能不同；装在一起迟早冲突。**一个项目一个环境**，坏了删掉重建即可。
 
-### 本地实操清单（在你自己的电脑上做，约 30 分钟）
+### 本地实操清单（在你自己的电脑上做，约 30 分钟；网页学习不需要这一步）
 
 **① 确认 Python 已安装**（打开终端：Windows 在文件夹地址栏输入 `cmd` 回车；Mac 打开「终端」）
 
@@ -21,11 +21,31 @@ python --version        # Mac 上可能要用 python3 --version
 
 看到 `Python 3.10` ~ `3.12` 就可以。没有就去 python.org 下载安装，**Windows 记得勾选 “Add Python to PATH”**。
 
-**② 在项目文件夹里建虚拟环境并激活**
+**② 先下载项目文件，再让终端“走进”项目文件夹**
+
+网站上的课程不用下载就能学；但本地练习需要项目文件。到 GitHub 仓库页面点绿色 **Code → Download ZIP**，解压到桌面（或任意你找得到的位置）。
+
+⚠️ **终端刚打开时，所在位置是你的“用户主文件夹”，不是桌面**，所以直接输入 `cd fin-py-lab` 会提示找不到。`cd` 只会在**当前位置**里找文件夹，要写清楚完整路径：
 
 ```
-cd fin-py-lab
-python -m venv .venv
+# Mac（项目在桌面上）
+cd ~/Desktop/fin-py-lab
+
+# Windows（项目在桌面上）
+cd %USERPROFILE%\Desktop\fin-py-lab
+# 如果提示找不到，可能桌面被 OneDrive 同步了，改用：
+cd %USERPROFILE%\OneDrive\Desktop\fin-py-lab
+```
+
+> 💡 **最稳的办法**：输入 `cd` 加一个空格（先别回车），把项目文件夹**直接拖进终端窗口**，路径会自动填好，再按回车。
+> 解压后的文件夹名字可能是 `fin-py-lab-main`，或者套了两层，以你实际看到的为准。
+
+**确认走对了**：输入 `ls`（Mac）或 `dir`（Windows），列表里能看到 `index.html` 和 `requirements.txt`，就说明当前位置正确。
+
+**③ 建虚拟环境并激活**（必须在上一步的项目文件夹里执行）
+
+```
+python -m venv .venv          # Mac 上用 python3 -m venv .venv
 
 # Windows 激活：
 .venv\Scripts\activate
@@ -33,11 +53,11 @@ python -m venv .venv
 source .venv/bin/activate
 ```
 
-激活成功后，命令行最前面会出现 `(.venv)`。
+激活成功后，命令行最前面会出现 `(.venv)`。以后每次打开新的终端窗口，都要**先 cd 进项目文件夹、再激活**一次。
 
 > 用 Anaconda 的同学也可以：`conda create -n finpy python=3.11` → `conda activate finpy`。二选一即可，**不要混用**。
 
-**③ 安装依赖并检查**
+**④ 安装依赖并检查**
 
 ```
 pip install -r requirements.txt
@@ -46,7 +66,7 @@ python practice/basic/env_check.py
 
 `env_check.py` 会逐项告诉你 Python 版本和各个包是否装好。全部 ✅ 即完成。
 
-**④ 运行 → 修改 → 保存 → 再运行**
+**⑤ 运行 → 修改 → 保存 → 再运行**
 
 1. 用 VS Code（推荐）或任意编辑器打开 `practice/basic/basic_l1_1_demo.py`；
 2. 终端里运行 `python practice/basic/basic_l1_1_demo.py`，看输出；
