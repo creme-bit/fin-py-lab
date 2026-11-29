@@ -5,18 +5,19 @@
     {
       "id": "basic",
       "short": "基础",
-      "title": "Python 最简基础 & 环境搭建",
+      "title": "Python 最简基础（零基础友好）",
       "priority": 0,
       "priorityLabel": "最先启动 · 地基",
       "status": "ready",
-      "desc": "零基础起步：虚拟环境、运行/修改/保存 .py、变量、判断、循环、list/dict、函数。目标是看懂脚本、改参数、写出极简脚本；可穿插在后面单元中反复巩固。",
+      "desc": "完全零基础也能开始：代码怎么读、各种符号的作用、变量、判断、循环、list/dict、函数，全部在网页里完成；最后一节（选做）讲本地环境。可穿插在后面单元中反复巩固。",
       "lessons": [
-        { "id": "basic-l1", "title": "00-1 环境搭建与运行第一个脚本", "minutes": 60, "file": "content/lessons/basic/l1_env.md", "tags": ["环境", "入门"], "access": "free" },
+        { "id": "basic-l0", "title": "00-1 零基础入门：代码怎么读、符号是什么意思", "minutes": 75, "file": "content/lessons/basic/l0_syntax.md", "tags": ["零基础", "符号"], "access": "free" },
         { "id": "basic-l2", "title": "00-2 变量、数据类型与格式化输出", "minutes": 60, "file": "content/lessons/basic/l2_vars.md", "tags": ["变量", "f-string"], "access": "free" },
         { "id": "basic-l3", "title": "00-3 条件判断：if / elif / else", "minutes": 60, "file": "content/lessons/basic/l3_if.md", "tags": ["判断"], "access": "free" },
         { "id": "basic-l4", "title": "00-4 循环：for / while", "minutes": 75, "file": "content/lessons/basic/l4_loop.md", "tags": ["循环"], "access": "free" },
         { "id": "basic-l5", "title": "00-5 数据容器：list 与 dict", "minutes": 75, "file": "content/lessons/basic/l5_container.md", "tags": ["list", "dict"], "access": "free" },
-        { "id": "basic-l6", "title": "00-6 函数与第一个完整小脚本", "minutes": 90, "file": "content/lessons/basic/l6_func.md", "tags": ["函数", "小项目"], "access": "free" }
+        { "id": "basic-l6", "title": "00-6 函数与第一个完整小脚本", "minutes": 90, "file": "content/lessons/basic/l6_func.md", "tags": ["函数", "小项目"], "access": "free" },
+        { "id": "basic-l1", "title": "00-7 选做：本地环境搭建（面试前再做）", "minutes": 60, "file": "content/lessons/basic/l1_env.md", "tags": ["选做", "本地环境"], "access": "free" }
       ]
     },
     {

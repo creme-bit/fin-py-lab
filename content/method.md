@@ -18,11 +18,11 @@
 ## 代码在哪里运行？
 
 - **网页里**：点「▶ 运行」即可，第一次需要下载浏览器内的 Python 环境（Pyodide，约 10~30 秒，之后有缓存）。支持 numpy / pandas / scikit-learn / matplotlib / lightgbm。
-- **本地 / Jupyter**：运行 `python tools/export_practice.py`，会把所有课程代码导出到 `practice/`（.py）和 `notebooks/`（.ipynb），用 VS Code 或 JupyterLab 打开即可。推荐面试前在本地 IDE 里再写一遍——面试时没有自动检查。
+- **本地 / Jupyter（选做）**：运行 `python tools/export_practice.py`，会把所有课程代码导出到 `practice/`（.py）和 `notebooks/`（.ipynb），用 VS Code 或 JupyterLab 打开即可。推荐面试前在本地 IDE 里再写一遍——面试时没有自动检查。
 
 ## 首版边界（v0.1）
 
-**包含**：基础单元（6 节）+ 前置单元（5 节）+ 单元 A 树模型（5 节）+ 单元 B 回测绩效（4 节）+ 单元 C 大模型 RAG 原型（4 节），共 24 节；全部使用小规模模拟数据，秒级运行。
+**包含**：基础单元（7 节，其中 1 节选做）+ 前置单元（5 节）+ 单元 A 树模型（5 节）+ 单元 B 回测绩效（4 节）+ 单元 C 大模型 RAG 原型（4 节），共 25 节；全部使用小规模模拟数据，秒级运行。
 
 **刻意不包含**（超出实习生基础要求，放到后续迭代）：
 

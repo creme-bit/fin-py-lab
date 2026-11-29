@@ -190,7 +190,7 @@
     home.append(el("div", { class: "section-title" }, "建议节奏 · 每天 1～2 小时"));
     home.append(el("div", { class: "card" }, [
       el("ul", { class: "plan", html: `
-        <li><b>第 0 周</b><span>基础单元 6 节：环境、变量、判断、循环、list/dict、函数。零基础 3～6 天。</span></li>
+        <li><b>第 0 周</b><span>基础单元：代码的读法与符号、变量、判断、循环、list/dict、函数，全部在网页里完成，零基础约 4～7 天；本地环境（00-7）是选做。</span></li>
         <li><b>第 1 周</b><span>前置单元 5 节：清洗、对齐、因子、前视偏差——面试 coding 第一关。</span></li>
         <li><b>第 2 周</b><span>单元 A 树模型 5 节；Pandas 卡壳就回到前置或基础单元复习。</span></li>
         <li><b>第 3 周</b><span>单元 B 回测与绩效 4 节。</span></li>
@@ -237,6 +237,7 @@
   const KINDS = [[/理解/, "核心概念"], [/仿写/, "仿写练习"], [/手写/, "手写挑战"], [/面试/, "面试高频"], [/小结|衔接/, "本节小结"], [/选做|本地/, "选做"]];
   const kindOf = (title, fallback) => (KINDS.find(([re]) => re.test(title)) || [null, fallback || "学习"])[1];
   const cleanTitle = (t) => t.replace(/^\d+\.\s*/, "").replace(/\*\*/g, "");
+  const plain = (t) => t.replace(/`/g, "");
   const isSpecial = (t) => t.type === "code" && (/^quiz\b/.test(t.lang || "") || /^python\s+(demo|mimic|challenge|check|solution)\b/.test(t.lang || ""));
   const hasBody = (s) => s.tokens.some((t) => t.type !== "space");
 
@@ -367,7 +368,7 @@
       const showKind = st.kind !== st.title;
       card.append(
         el("div", { class: "step-kicker" }, [el("span", { class: "kind" }, showKind ? st.kind : `第 ${i + 1} 步`)]),
-        el("h2", {}, st.title),
+        el("h2", { html: inlineCode(st.title) }),
         el("div", { class: "prose" }, renderTokens(st.tokens, links, ctx))
       );
       stage.append(card);
@@ -417,11 +418,11 @@
     ol.innerHTML = "";
     view.steps.forEach((s, i) => {
       const li = el("li", { class: [st.mastered.includes(i) ? "done" : "", i === view.cur ? "current" : ""].join(" ") });
-      li.append(el("button", { title: `${i + 1}. ${s.title}`, "aria-label": `第 ${i + 1} 步：${s.title}`, onclick: () => goStep(i, i > view.cur ? "next" : "prev") }, el("span")));
+      li.append(el("button", { title: `${i + 1}. ${plain(s.title)}`, "aria-label": `第 ${i + 1} 步：${plain(s.title)}`, onclick: () => goStep(i, i > view.cur ? "next" : "prev") }, el("span")));
       ol.append(li);
     });
     const m = st.mastered.filter((i) => i < n).length;
-    $("#stepPos").textContent = view.cur >= n ? "本节回顾" : `步骤 ${view.cur + 1} / ${n} · ${view.steps[view.cur] ? view.steps[view.cur].title : ""}`;
+    $("#stepPos").textContent = view.cur >= n ? "本节回顾" : `步骤 ${view.cur + 1} / ${n} · ${view.steps[view.cur] ? plain(view.steps[view.cur].title) : ""}`;
     $("#stepDone").textContent = `已掌握 ${m} / ${n}`;
     setTopProgress(m / n);
   }
@@ -522,7 +523,7 @@
         goal ? el("p", { class: "prose", style: "margin:0 0 14px", html: "<b>本节目标：</b>" + marked.parseInline(goal) }) : null,
         el("ul", { class: "recap" }, steps.map((s, k) => el("li", { style: `animation-delay:${k * 50}ms` }, [
           el("span", { class: "chk", html: ICON.check, style: st.mastered.includes(k) ? null : "background:var(--line-strong)" }),
-          el("div", {}, [el("div", {}, s.title), s.kind !== s.title ? el("small", {}, s.kind) : null]),
+          el("div", {}, [el("div", { html: inlineCode(s.title) }), s.kind !== s.title ? el("small", {}, s.kind) : null]),
         ])))
       );
     }

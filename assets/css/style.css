@@ -216,6 +216,7 @@ a.unit-card:hover { text-decoration: none; border-color: var(--line-strong); box
 .step-card.enter-prev { animation: enterPrev .38s var(--ease); }
 .step-kicker { display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: .04em; }
 .step-kicker .kind { color: var(--brand); }
+.step-card > h2 code, .recap code { padding: .1em .35em; border-radius: 6px; background: #f1f1ef; border: 1px solid var(--line); font-size: .82em; color: #b4405f; }
 .step-card > h2 { margin: 6px 0 22px; font-size: 22px; line-height: 1.4; color: var(--heading); letter-spacing: -.01em; }
 
 /* 正文排版 */
