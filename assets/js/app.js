@@ -578,7 +578,14 @@
     if (res.stdout) out.append(el("pre", {}, res.stdout));
     (res.html || []).forEach((h) => out.append(el("div", { class: "table-wrap", html: h })));
     (res.images || []).forEach((b64) => out.append(el("img", { class: "plot", src: "data:image/png;base64," + b64, alt: "图表输出" })));
-    if (res.error) out.append(el("pre", { class: "stderr" }, res.error));
+    if (res.error) {
+      out.append(el("pre", { class: "stderr" }, res.error));
+      if (window.AIAssistant) {
+        const tail = res.error.trim().split("\n").slice(-12).join("\n");
+        out.append(el("button", { class: "cbtn ask-ai", onclick: () => window.AIAssistant.ask(`我运行代码时报错了，请解释报错原因，并告诉我该怎么改（如果是手写挑战，先给提示，不要直接给完整答案）：\n\n${tail}`) },
+          [el("span", { class: "lbl" }, "✦ 让 AI 解释这个报错")]));
+      }
+    }
     if (!res.stdout && !res.error && !(res.html || []).length && !(res.images || []).length)
       out.append(el("div", { class: "muted" }, "运行完成，没有输出。可以用 print() 或 show(df) 查看结果。"));
   }

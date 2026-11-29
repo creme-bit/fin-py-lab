@@ -24,7 +24,7 @@
 | 多设备同步 / 用户账号 | 接入托管后端（如 Supabase、Firebase）或 GitHub OAuth | `config.features.accounts = true`；在 `storage.js` 实现 `RemoteStore`（与 `LocalStore` 同接口） |
 | 评论讨论 | giscus（基于 GitHub Discussions，免费、无后端） | `config.features.comments = true`；在课程页底部插入 giscus 脚本 |
 | 访问统计 | Plausible / Umami 等隐私友好方案 | `config.features.analytics = true`；`index.html` 插入统计脚本 |
-| 网页内调用大模型 | 加一个 Serverless 代理（Cloudflare Workers / Vercel Functions）保管 API Key、做限流 | 新增 `api/` 目录；`runner` 之外新增 `llm.js`；**Key 永远不出现在前端** |
+| AI 助教对访客免 Key 开放（方案 B） | v0.2 已实现“自带 Key”版（`assets/js/ai.js`）。开放给他人时加一个 Serverless 代理（Cloudflare Workers / Vercel Functions）保管 API Key、做限流与用量上限 | 把 `config.ai.baseUrl` 指向代理地址，`ai.js` 去掉 Authorization 头；**Key 永远不出现在前端** |
 | 自定义域名 | 仓库 Settings → Pages → Custom domain | 新增 `CNAME` 文件 |
 | 多作者协作 | PR + `check-lessons` CI 把关内容质量 | 已具备 |
 

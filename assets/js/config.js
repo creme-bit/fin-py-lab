@@ -25,5 +25,16 @@ window.APP_CONFIG = {
     accessControl: false, // 课程访问控制（未来：按 lesson.access 字段判断）
     analytics: false,  // 访问统计（未来：Plausible / Umami 等隐私友好方案）
     comments: false,   // 评论区（未来：giscus，基于 GitHub Discussions）
+    aiAssistant: true, // AI 助教（方案 A：学习者自带 DeepSeek Key，只存在自己的浏览器里）
+  },
+
+  // AI 助教配置（OpenAI 兼容接口；换成自建代理即为方案 B）
+  ai: {
+    baseUrl: "https://api.deepseek.com",
+    defaultModel: "deepseek-flash",
+    models: [
+      ["deepseek-flash", "deepseek-flash（快、便宜，推荐）"],
+      ["deepseek-v4-pro", "deepseek-v4-pro（更强、更慢）"],
+    ],
   },
 };
